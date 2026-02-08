@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About Dyllayla Book Store</title>
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+  :root {
+  --primary-color: #4A342E;
+  --background-color: #F7F3EE;
+  --muted-color: #6c757d;
+  --navbar-bg: rgba(20,20,20,0.75);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background-color);
+}
+
+/* ================= NAVBAR ================= */
+nav.navbar {
+  background: var(--navbar-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  height: 70px;
+}
+
+.navbar-brand {
+  margin-left: 25px;
+  font-weight: 700;
+  color: white !important;
+}
+
+.center-menu {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-link {
+  color: white !important;
+  font-weight: 600;
+  margin: 0 12px;
+}
+
+.nav-link.active {
+  color: #d2b48c; /* soft gold accent */
+}
+
+/* ================= SEARCH BOX ================= */
+.search-box {
+  margin-top: 0;               /* Changed from 18px to 0 */
+  height: 34px;                /* To vertically center input */
+  display: flex;
+  align-items: center;
+}
+
+.navbar .form-control {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: white;
+  padding-left: 15px;
+  border-radius: 50px;
+  height: 34px;
+}
+
+.navbar .form-control::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+/* ================= PAGE TITLE ================= */
+.page-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-align: center;
+  margin-top: 100px; /* Add space below fixed navbar */
+  margin-bottom: 30px;
+}
+
+/* ================= ABOUT CONTENT ================= */
+.about-content {
+  max-width: 900px;
+  margin: 0 auto 60px;
+  color: #4A342E;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  padding: 0 15px;
+  text-align: center;
+}
+
+/* ================= AESTHETIC IMAGE GALLERY ================= */
+.image-gallery {
+  max-width: 960px;
+  margin: 40px auto 70px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.image-gallery img {
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(74, 52, 46, 0.2);
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.image-gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.site-footer {
+  background-color: #4A342E;
+}
+
+.site-footer h5 {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.site-footer p, 
+.site-footer li {
+  font-size: 0.95rem;
+  color: #f0e9e0;
+}
+
+.site-footer ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.site-footer ul li {
+  margin-bottom: 10px;
+}
+
+.footer-link {
+  color: #f0e9e0;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #d2b48c;
+}
+
+.footer-divider {
+  border-color: rgba(255,255,255,0.15);
+  margin: 30px 0;
+}
+
+/* Center Quick Links column */
+.quick-links {
+  text-align: center;
+}
+
+.quick-links ul {
+  display: inline-block;
+  text-align: left;
+}
+
+@media (max-width: 767px) {
+  .site-footer .row > div {
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .quick-links ul {
+    display: block;
+    text-align: center;
+    padding-left: 0;
+  }
+
+  .image-gallery {
+    flex-direction: column;
+    gap: 30px;
+    max-width: 350px;
+  }
+
+  .image-gallery img {
+    width: 100%;
+    height: auto;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container-fluid position-relative d-flex align-items-center">
+
+  <a class="navbar-brand" href="index.html">Dyllayla Book Store</a>
+
+  <ul class="navbar-nav center-menu d-flex flex-row">
+    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+    <li class="nav-item"><a class="nav-link active" href="books.html">Books</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+  </ul>
+
+  <!-- Wrap cart and search form together and push to right -->
+  <div class="d-flex align-items-center ms-auto">
+    <!-- Cart icon -->
+    <div style="position: relative; margin-right: 25px; cursor: pointer;">
+      <a href="cart.html" style="color: white; font-size: 1.5rem; position: relative;">
+        🛒
+        <span id="cartCount" style="
+          position: absolute;
+          top: 0;
+          right: 0;
+          background: #c0392b;
+          color: white;
+          font-size: 0.75rem;
+          padding: 2px 6px;
+          border-radius: 50%;
+          font-weight: bold;
+          display: none;
+        ">0</span>
+      </a>
+    </div>
+
+    <!-- Search form -->
+    <form id="searchForm" class="d-flex align-items-center search-box" style="margin: 0 0 0 20px;">
+      <input id="searchInput" class="form-control rounded-pill" placeholder="Search books..." type="search" autocomplete="off" required />
+      <button type="submit" style="display:none;"></button>
+    </form>
+  </div>
+
+</div>
+</nav>
+
+  <!-- PAGE TITLE -->
+  <h1 class="page-title">About Dyllayla Book Store</h1>
+
+  <!-- ABOUT TEXT -->
+  <div class="about-content">
+    <p>
+      At <strong>Dyllayla Book Store</strong>, we blend the charm of a cozy local bookstore with the convenience of online shopping. Whether you visit our welcoming physical store to browse shelves filled with handpicked titles, enjoy a quiet reading corner, or shop from the comfort of your home via our online store, we offer the best of both worlds.
+    </p>
+    <p>
+      Our store features a warm, elegant ambiance designed for readers who appreciate a relaxing and inspiring atmosphere. We believe that discovering a new book is an experience to savor, whether flipping through pages on-site or adding to your online cart.
+    </p>
+    <p>
+      Come visit us at our location or explore our website to find your next favorite story. At Dyllayla, every reader is part of our family.
+    </p>
+  </div>
+
+  <!-- AESTHETIC IMAGE GALLERY -->
+  <section class="image-gallery">
+    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=80" alt="Cozy bookstore shelves with warm lighting" />
+    <img src="https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80" alt="Cozy reading area with armchair and books" />
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="Bookstore interior with vintage decor" />
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer py-5 text-white">
+    <div class="container">
+      <div class="row">
+
+        <div class="col-md-4">
+          <h5>About Us</h5>
+          <p>Dyllayla Book Store is your cozy spot for discovering new stories, enjoying in-store reading, and shopping online anytime.</p>
+        </div>
+
+        <div class="col-md-4 quick-links">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="books.html" class="footer-link">Books</a></li>
+            <li><a href="about.html" class="footer-link">About</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4">
+          <h5>Contact</h5>
+          <p>Email: support@dyllaylabooks.com</p>
+          <p>Phone: +1 234 567 890</p>
+          <p>Address: 123 Book St, Reading City</p>
+        </div>
+
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="text-center pt-3">
+        &copy; 2026 Dyllayla Book Store | All Rights Reserved
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple search redirect logic, same as your index.html
+    document.getElementById("searchForm").onsubmit = function(e) {
+      e.preventDefault();
+      const value = document.getElementById("searchInput").value.toLowerCase().trim();
+
+      if (value === "romance") {
+        window.location.href = "romance.html";
+      } else if (value === "science") {
+        window.location.href = "science.html";
+      } else if (value === "novel") {
+        window.location.href = "novel.html";
+      } else if (value === "all" || value === "") {
+        window.location.href = "books.html";
+      } else {
+        alert("No results found for '" + value + "'. Please try Romance, Science, Novel, or All.");
+      }
+    };
+  </script>
+
+</body>
+</html>

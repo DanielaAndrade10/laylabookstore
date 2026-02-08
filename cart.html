@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Cart Dyllayla Book Store</title>
+
+<!-- BOOTSTRAP -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+  --primary-color: #4A342E;
+  --background-color: #F7F3EE;
+  --navbar-bg: rgba(20,20,20,0.75);
+}
+
+body{
+  font-family:Segoe UI;
+  background:var(--background-color);
+  margin:0;
+}
+
+/* ================= NAVBAR (EXACT SAME AS YOUR PAGES) ================= */
+nav.navbar {
+  background: var(--navbar-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  height: 70px;
+}
+
+.navbar-brand {
+  margin-left: 25px;
+  font-weight: 700;
+  color: white !important;
+}
+
+.center-menu {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-link {
+  color: white !important;
+  font-weight: 600;
+  margin: 0 12px;
+}
+
+.search-box {
+  height: 34px;
+  display: flex;
+  align-items: center;
+}
+
+.navbar .form-control {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: white;              /* <-- This makes the typed text white */
+  padding-left: 15px;
+  border-radius: 50px;
+  height: 34px;
+}
+
+/* Make placeholder text lighter */
+.navbar .form-control::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+/* ================= CART DESIGN ================= */
+.cart-box{
+  max-width:700px;
+  margin:130px auto 80px;
+  background:white;
+  padding:40px;
+  border-radius:18px;
+  box-shadow:0 15px 35px rgba(0,0,0,.1);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:30px;
+  font-weight:700;
+}
+
+.qty-btn{
+  width:32px;
+  height:32px;
+  border:none;
+  background:#d2b48c;
+  color:white;
+  font-weight:bold;
+  border-radius:6px;
+}
+
+.qty-btn:active{
+  background:#c0392b;
+}
+
+.remove-btn{
+  background:#c0392b;
+  color:white;
+  border:none;
+  padding:5px 12px;
+  border-radius:6px;
+}
+
+.checkout{
+  width:100%;
+  margin-top:25px;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#3a7d44;
+  color:white;
+  font-size:18px;
+}
+
+.message{
+  text-align:center;
+  margin-top:20px;
+  font-weight:600;
+}
+
+ /* ================= FOOTER ================= */
+  .site-footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 3rem 0;
+    flex-shrink: 0; /* don't shrink */
+  }
+
+  .site-footer h5 {
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #f0e9e0; /* off-white */
+  }
+
+  .site-footer p,
+  .site-footer li {
+    font-size: 0.95rem;
+    color: #f0e9e0; /* off-white */
+  }
+
+  .site-footer ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .site-footer ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-link {
+    color: #f0e9e0; /* off-white */
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .footer-link:hover {
+    color: #d2b48c; /* lighter shade on hover */
+  }
+
+  .footer-divider {
+    border-color: rgba(255,255,255,0.15);
+    margin: 30px 0;
+  }
+
+  .quick-links {
+    text-align: center;
+  }
+
+  .quick-links ul {
+    display: inline-block;
+    text-align: left; /* keep list items left-aligned inside */
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 767px) {
+    .site-footer .row > div {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .quick-links ul {
+      display: block;
+      text-align: center;
+      padding-left: 0;
+    }
+  }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container-fluid position-relative d-flex align-items-center">
+
+<a class="navbar-brand" href="index.html">Dyllayla Book Store</a>
+
+<ul class="navbar-nav center-menu d-flex flex-row">
+  <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+  <li class="nav-item"><a class="nav-link active" href="books.html">Books</a></li>
+  <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+  <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+
+<!-- Wrap cart and search form together and push to right -->
+  <div class="d-flex align-items-center ms-auto">
+    <!-- Cart icon -->
+    <div style="position: relative; margin-right: 25px; cursor: pointer;">
+      <a href="cart.html" style="color: white; font-size: 1.5rem; position: relative;">
+        🛒
+        <span id="cartCount" style="
+          position: absolute;
+          top: 0;
+          right: 0;
+          background: #c0392b;
+          color: white;
+          font-size: 0.75rem;
+          padding: 2px 6px;
+          border-radius: 50%;
+          font-weight: bold;
+          display: none;
+        ">0</span>
+      </a>
+    </div>
+  <!-- search -->
+  <form id="searchForm" class="search-box">
+    <input id="searchInput" class="form-control" placeholder="Search books..." type="search" autocomplete="off">
+  </form>
+
+</div>
+</div>
+</nav>
+
+
+<!-- ================= CART ================= -->
+<div class="cart-box">
+
+<h2>Your Shopping Cart</h2>
+
+<table class="table text-center">
+<thead>
+<tr>
+<th>Book</th>
+<th>Qty</th>
+<th>Remove</th>
+<th>Total</th>
+</tr>
+</thead>
+
+<tbody id="body"></tbody>
+</table>
+
+<h5 class="text-end" id="total">Total: $0.00</h5>
+
+<button class="checkout" onclick="checkout()">Checkout</button>
+
+<div class="message" id="msg"></div>
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer py-5 text-white">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-4">
+        <h5>About Us</h5>
+        <p>Dyllayla Book Store is your cozy spot for discovering new stories, enjoying in-store reading, and shopping online anytime.</p>
+      </div>
+
+      <div class="col-md-4 quick-links">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="books.html" class="footer-link">Books</a></li>
+          <li><a href="#" class="footer-link">About</a></li>
+          <li><a href="#" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4">
+        <h5>Contact</h5>
+        <p>Email: support@dyllaylabooks.com</p>
+        <p>Phone: +1 234 567 890</p>
+        <p>Address: 123 Book St, Reading City</p>
+      </div>
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="text-center pt-3">
+      &copy; 2026 Dyllayla Book Store | All Rights Reserved
+    </div>
+  </div>
+</footer>
+
+
+<!-- ================= SCRIPT ================= -->
+<!-- Your existing HTML ... -->
+
+<!-- ================= SCRIPT ================= -->
+<script>
+const params = new URLSearchParams(window.location.search);
+const bookName = params.get("book") || "Selected Book";
+
+let qty = 0;
+const price = 15;
+
+const body = document.getElementById("body");
+const totalText = document.getElementById("total");
+
+function saveCart() {
+  // Save the cart to localStorage as an array of items
+  // For simplicity, only one book here
+  const cart = qty > 0 ? [{ title: bookName, quantity: qty, price: price }] : [];
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function render(){
+  body.innerHTML = `
+  <tr>
+    <td>${bookName}</td>
+    <td>
+      <button class="qty-btn" onclick="minus()">-</button>
+      <span style="margin:0 10px">${qty}</span>
+      <button class="qty-btn" onclick="plus()">+</button>
+    </td>
+    <td><button class="remove-btn" onclick="removeItem()">Remove</button></td>
+    <td>$${(qty*price).toFixed(2)}</td>
+  </tr>`;
+  totalText.innerHTML = "Total: $" + (qty*price).toFixed(2);
+
+  // Save cart and update badge
+  saveCart();
+  updateCartCount();
+}
+
+function plus(){ qty++; render(); }
+function minus(){ if(qty>0) qty--; render(); }
+function removeItem(){ qty=0; render(); }
+
+function checkout(){
+  const msg=document.getElementById("msg");
+  if(qty===0){
+    msg.style.color="red";
+    msg.innerHTML="Your cart is empty.";
+  }else{
+    msg.style.color="green";
+    msg.innerHTML="Thank you for your purchase! Your order is successful.";
+  }
+}
+
+// Update cart count function (you can reuse from romance.html)
+function updateCartCount() {
+  const cartCount = document.getElementById('cartCount');
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const totalQty = cart.reduce((acc, item) => acc + item.quantity, 0);
+
+  if (totalQty > 0) {
+    cartCount.style.display = 'inline-block';
+    cartCount.textContent = totalQty;
+  } else {
+    cartCount.style.display = 'none';
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
+

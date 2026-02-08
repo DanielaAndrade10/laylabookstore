@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dyllayla Book Store</title>
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+  :root {
+  --primary-color: #4A342E;
+  --background-color: #F7F3EE;
+  --muted-color: #6c757d;
+  --overlay-bg: rgba(0,0,0,0.65);
+  --navbar-bg: rgba(20,20,20,0.75);
+  --auth-bg: rgba(255,255,255,0.15);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background-color);
+}
+
+/* ================= NAVBAR ================= */
+nav.navbar {
+  background: var(--navbar-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  height: 70px;
+}
+
+.navbar-brand {
+  margin-left: 25px;
+  font-weight: 700;
+  color: white !important;
+}
+
+.center-menu {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-link {
+  color: white !important;
+  font-weight: 600;
+  margin: 0 12px;
+}
+
+.search-box {
+  margin-top: 0;
+}
+.navbar .form-control {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: white;
+}
+
+.navbar .form-control {
+  height: 36px; /* fix height */
+  padding: 6px 15px; /* comfortable padding */
+  line-height: 1.2;
+  margin: 0; /* reset any margin */
+  display: block;
+  box-sizing: border-box;
+}
+
+.navbar .form-control::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  padding: 10px 24px;
+  border-radius: 25px;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* ================= HOME ================= */
+.home-banner {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("https://static.vecteezy.com/system/resources/thumbnails/056/125/639/small/authors-national-black-business-month-photo.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding-top: 80px;
+}
+.home-banner h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+}
+
+.home-banner p {
+  font-size: 1.2rem;
+}
+.features-section {
+  background: #f9f6f1;
+  padding: 15px 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #4a3c31;
+}
+
+.features-single-box {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(74, 52, 46, 0.08);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-around;
+  max-width: 900px;      /* Wider now */
+  margin: 0 auto 40px;   /* Center horizontally + bottom margin */
+}
+
+.feature-item {
+  flex: 1;
+  text-align: center;
+  padding: 0 6px;
+}
+
+.feature-icon {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+  color: #8a6d4f;
+  user-select: none;
+}
+
+.feature-item p {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.cart-icon {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.cart-icon:hover {
+  color: #d2b48c; /* light brown hover */
+}
+
+
+/* ================= SHARED SECTION TITLES ================= */
+.section-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ================= AUTH OVERLAY ================= */
+#authOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.auth-box {
+  background: var(--auth-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 35px;
+  width: 100%;
+  max-width: 380px;
+  color: white;
+  text-align: center;
+}
+
+input.form-control {
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+#loginBox, #welcomeBox {
+  display: none;
+}
+
+/* ================= SECTIONS ================= */
+section {
+  margin-bottom: 60px; /* uniform spacing */
+}
+
+.about-section {
+  background: #f5f6f8;
+}
+
+.books-section {
+  background: #f0f2f5;
+}
+
+/* ================= CARDS (Books and Categories) ================= */
+.card, .category-card {
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+  background: white;
+}
+
+.card:hover, .category-card:hover {
+  transform: translateY(-6px);
+}
+
+/* ================= BOOK CARD BODY ================= */
+.card-body {
+  padding: 15px;
+  text-align: center;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.card-text {
+  color: #888;
+  font-size: 0.95rem;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  max-width: 240px; /* slightly bigger card width */
+  margin: 0 auto;
+}
+
+.book-price {
+  color: #c0392b;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+/* Make all book images the same size and crop if needed */
+.books-section .card img {
+  width: 130px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 15px auto 12px;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.row > div {
+  margin-bottom: 25px;
+}
+
+/* ================= CATEGORY SECTION ================= */
+.category-section {
+  text-align: center;
+  padding: 50px 20px;
+  background-color: var(--background-color);
+}
+
+.category-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.category-card {
+  padding: 25px;
+  width: 250px;
+}
+
+/* ================= CUSTOMER REVIEWS ================= */
+.reviews-section {
+  padding: 40px 20px;
+  background-color: #fefefe;
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.reviews-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: nowrap; /* Force single row */
+  overflow: visible;
+}
+
+.review {
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 25px 20px;
+  border-radius: 12px;
+  flex: 1 1 0; /* all equal width */
+  min-width: 0; /* prevent overflow */
+  max-width: 280px; /* fixed max width for each box */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.review-text {
+  font-style: italic;
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 15px;
+  flex-grow: 1;
+}
+
+.review-author {
+  font-weight: 700;
+  color: #4A342E;
+  font-size: 1.1rem;
+}
+/* ================= FOOTER ================= */
+footer {
+  background-color: var(--primary-color);
+  color: white;
+}
+.site-footer {
+    background-color: #4A342E; /* your primary color */
+  }
+
+  .site-footer h5 {
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .site-footer p, 
+  .site-footer li {
+    font-size: 0.95rem;
+    color: #f0e9e0;
+  }
+
+  .site-footer ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .site-footer ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-link {
+    color: #f0e9e0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .footer-link:hover {
+    color: #d2b48c; /* lighter shade on hover */
+  }
+
+  .footer-divider {
+    border-color: rgba(255,255,255,0.15);
+    margin: 30px 0;
+  }
+
+  /* Center Quick Links column */
+  .quick-links {
+    text-align: center;
+  }
+
+  .quick-links ul {
+    display: inline-block;
+    text-align: left; /* keeps list items left aligned inside */
+  }
+
+  /* Responsive spacing */
+  @media (max-width: 767px) {
+    .site-footer .row > div {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .quick-links ul {
+      display: block;
+      text-align: center;
+      padding-left: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container-fluid position-relative d-flex align-items-center">
+
+    <a class="navbar-brand" href="index.html">Dyllayla Book Store</a>
+
+    <ul class="navbar-nav center-menu d-flex flex-row">
+      <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="books.html">Books</a></li>
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+    </ul>
+
+    <!-- Put cart icon before the search box -->
+    <div class="d-flex align-items-center ms-auto">
+  <!-- Cart icon -->
+  <a href="cart.html" class="cart-icon me-3" style="color: white; font-size: 1.5rem;">🛒</a>
+  
+  <!-- Search form -->
+  <form id="searchForm" class="d-flex align-items-center mb-0">
+    <input id="searchInput" class="form-control rounded-pill" placeholder="Search books..." type="search" autocomplete="off" required />
+    <button type="submit" style="display:none;"></button>
+  </form>
+</div>
+</nav>
+
+
+<script>
+document.getElementById("searchForm").onsubmit = function(e) {
+  e.preventDefault();
+
+  const value = document.getElementById("searchInput").value.toLowerCase().trim();
+
+  if (value === "romance") {
+    window.location.href = "romance.html";
+  } else if (value === "science") {
+    window.location.href = "science.html";
+  } else if (value === "novel") {
+    window.location.href = "novel.html";
+  } else if (value === "all" || value === "") {
+    window.location.href = "books.html";
+  } else {
+    alert("No results found for '" + value + "'. Please try Romance, Science, Novel, or All.");
+  }
+};
+</script>
+
+<!-- HOME -->
+<section class="home-banner">
+  <div class="container">
+    <h1>Welcome to Dyllayla Book Store</h1>
+    <p>Read more. Learn more. Grow more.</p>
+    <a href="books.html" class="btn btn-light">View Books</a>
+  </div>
+</section>
+
+<section class="features-section">
+  <div class="features-single-box">
+    <div class="feature-item">
+      <div class="feature-icon">🚚</div>
+      <p>Free Delivery</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">💳</div>
+      <p>Secure Payment</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📞</div>
+      <p>24/7 Support</p>
+    </div>
+  </div>
+</section>
+
+<!-- AUTH -->
+<div id="authOverlay">
+  <div class="auth-box">
+    <div id="registerBox">
+      <h5>Register</h5>
+      <form id="registerForm">
+        <input id="regUsername" class="form-control" placeholder="Username" required>
+        <input id="regPassword" type="password" class="form-control" placeholder="Password" required>
+        <button class="btn btn-primary w-100">Register</button>
+      </form>
+      <p class="mt-3">Already have an account? <a href="#" id="showLogin" class="text-white">Login here</a></p>
+    </div>
+
+    <div id="loginBox">
+      <h5>Login</h5>
+      <form id="loginForm">
+        <input id="loginUsername" class="form-control" placeholder="Username" required>
+        <input id="loginPassword" type="password" class="form-control" placeholder="Password" required>
+        <button class="btn btn-success w-100">Login</button>
+      </form>
+      <p class="mt-3">No account? <a href="#" id="showRegister" class="text-white">Register here</a></p>
+    </div>
+
+    <div id="welcomeBox">
+      <h4>Welcome, <span id="welcomeUser"></span>!</h4>
+      <button id="logoutBtn" class="btn btn-danger w-100 mt-3">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- JS related to AUTH (placed directly after auth HTML) -->
+<script>
+  const registerBox = document.getElementById('registerBox');
+  const loginBox = document.getElementById('loginBox');
+  const welcomeBox = document.getElementById('welcomeBox');
+  const welcomeUser = document.getElementById('welcomeUser');
+  const authOverlay = document.getElementById('authOverlay');
+  const showLogin = document.getElementById('showLogin');
+  const showRegister = document.getElementById('showRegister');
+  const registerForm = document.getElementById('registerForm');
+  const loginForm = document.getElementById('loginForm');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const regUsername = document.getElementById('regUsername');
+  const regPassword = document.getElementById('regPassword');
+  const loginUsername = document.getElementById('loginUsername');
+  const loginPassword = document.getElementById('loginPassword');
+
+  showLogin.onclick = e => {
+    e.preventDefault();
+    registerBox.style.display = 'none';
+    loginBox.style.display = 'block';
+  };
+
+  showRegister.onclick = e => {
+    e.preventDefault();
+    loginBox.style.display = 'none';
+    registerBox.style.display = 'block';
+  };
+
+  registerForm.onsubmit = e => {
+    e.preventDefault();
+    localStorage.setItem(regUsername.value, regPassword.value);
+    alert("Registered successfully!");
+    loginBox.style.display = 'block';
+    registerBox.style.display = 'none';
+  };
+
+  loginForm.onsubmit = e => {
+  e.preventDefault();
+  if (localStorage.getItem(loginUsername.value) === loginPassword.value) {
+    sessionStorage.setItem('loggedIn', 'true'); // Save login state
+    sessionStorage.setItem('username', loginUsername.value); // Save username
+    welcomeUser.textContent = loginUsername.value;
+    authOverlay.style.display = 'none';
+  } else {
+    alert("Wrong username or password");
+  }
+};
+
+window.onload = () => {
+  const loggedIn = sessionStorage.getItem('loggedIn');
+  if (loggedIn === 'true') {
+    authOverlay.style.display = 'none'; // Hide login overlay if logged in
+    welcomeUser.textContent = sessionStorage.getItem('username');
+  } else {
+    authOverlay.style.display = 'flex'; // Show login overlay if NOT logged in
+    loginBox.style.display = 'block';   // Show login form by default
+    registerBox.style.display = 'none';
+    welcomeBox.style.display = 'none';
+  }
+};
+
+
+  logoutBtn.onclick = () => {
+    authOverlay.style.display = 'flex';
+    loginBox.style.display = 'block';
+  };
+</script>
+
+<!-- CATEGORIES -->
+<section class="category-section">
+  <h2 class="section-title">Book Categories</h2>
+
+  <div class="category-boxes">
+
+    <div class="category-card">
+      <h3>Romance</h3>
+      <p>Love stories and emotional novels.</p>
+      <a href="romance.html" class="btn btn-outline-primary explore-btn">View</a>
+    </div>
+
+    <div class="category-card">
+      <h3>Science</h3>
+      <p>Science events and real stories.</p>
+      <a href="science.html" class="btn btn-outline-primary explore-btn">View</a>
+    </div>
+
+    <div class="category-card">
+      <h3>Novel</h3>
+      <p>Fiction and modern storytelling.</p>
+      <a href="novel.html" class="btn btn-outline-primary explore-btn">View</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FEATURED BOOKS -->
+<section class="py-5 books-section">
+  <div class="container">
+    <h2 class="section-title">Featured Books</h2>
+
+    <div class="row g-4">
+      <!-- Row 1 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow">
+          <img src="images/book1.jpg" alt="Book 1">
+          <div class="card-body text-center">
+            <h5 class="card-title">Pride Prejudice</h5>
+            <p class="card-text text-muted">$14.99</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow">
+          <img src="images/book2.jpg" class="card-img-top" alt="Book 2">
+          <div class="card-body text-center">
+            <h5 class="card-title">It Ends With Us Book 2</h5>
+            <p class="card-text text-muted">$12.50</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow">
+          <img src="images/book3.jpg" class="card-img-top" alt="Book 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Me Before You</h5>
+            <p class="card-text text-muted">$16.00</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow">
+          <img src="images/book4.jpg" class="card-img-top" alt="Book 4">
+          <div class="card-body text-center">
+            <h5 class="card-title">Selection</h5>
+            <p class="card-text text-muted">$13.99</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow">
+          <img src="images/book5.jpg" class="card-img-top" alt="Book 5">
+          <div class="card-body text-center">
+            <h5 class="card-title">Chemistry</h5>
+            <p class="card-text text-muted">$18.00</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow">
+          <img src="images/book6.jpg" class="card-img-top" alt="Book 6">
+          <div class="card-body text-center">
+            <h5 class="card-title">Foundation</h5>
+            <p class="card-text text-muted">$20.00</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow">
+          <img src="images/book7.jpg" class="card-img-top" alt="Book 7">
+          <div class="card-body text-center">
+            <h5 class="card-title">Cosmos</h5>
+            <p class="card-text text-muted">$17.50</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow">
+          <img src="images/book8.jpg" class="card-img-top" alt="Book 8">
+          <div class="card-body text-center">
+            <h5 class="card-title">Microbiology</h5>
+            <p class="card-text text-muted">$22.00</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow">
+          <img src="images/book9.jpg" class="card-img-top" alt="Book 9">
+          <div class="card-body text-center">
+            <h5 class="card-title">The Great Gatsby</h5>
+            <p class="card-text text-muted">$15.00</p>
+          </div>
+        </div>
+      </div>
+      <!-- Row 4 -->
+      <div class="col-md-3">
+        <div class="card h-100 shadow">
+          <img src="images/book10.jpg" class="card-img-top" alt="Book 10">
+          <div class="card-body text-center">
+            <h5 class="card-title">The Razor's Edge</h5>
+            <p class="card-text text-muted">$13.75</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow">
+          <img src="images/book11.jpg" class="card-img-top" alt="Book 11">
+          <div class="card-body text-center">
+            <h5 class="card-title">The Beautiful and Damned</h5>
+            <p class="card-text text-muted">$14.50</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow">
+          <img src="images/book12.jpg" class="card-img-top" alt="Book 12">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lust for Life</h5>
+            <p class="card-text text-muted">$16.25</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="py-5 about-section">
+  <div class="container">
+    <h2 class="section-title">About Dyllayla Book Store</h2>
+    <p class="text-muted text-center mx-auto" style="max-width:700px;">
+  Dyllayla Book Store is more than just a bookstore — it is a welcoming space where readers can discover new stories, relax, and enjoy the comfort of reading. Alongside our physical store and cozy in-house reading area, we also offer an online platform that allows visitors to browse and purchase books anytime. Whether you visit us in person or online, Dyllayla is dedicated to creating a warm and inspiring experience for every book lover.
+    </p>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<!-- REVIEW SECTION -->
+<section class="reviews-section">
+  <h2 class="section-title">Customer Reviews</h2>
+  <div class="reviews-container">
+    <div class="review">
+      <p class="review-text">One amazing experience! The cozy reading space feels just like home.</p>
+      <p class="review-author">Emily</p>
+    </div>
+    <div class="review">
+      <p class="review-text">Fantastic selection of books, both online and in-store.</p>
+      <p class="review-author">Michael</p>
+    </div>
+    <div class="review">
+      <p class="review-text">Staff are friendly and the atmosphere is very relaxing.</p>
+      <p class="review-author">Sara</p>
+    </div>
+    <div class="review">
+      <p class="review-text">I love how I can browse online or read comfortably inside the store.</p>
+      <p class="review-author">David</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer py-5 text-white">
+  <div class="container">
+    <div class="row">
+      <!-- About Us -->
+      <div class="col-md-4">
+        <h5>About Us</h5>
+        <p>Dyllayla Book Store is your cozy spot for discovering new stories, enjoying in-store reading, and shopping online anytime.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 quick-links">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#" class="footer-link">Home</a></li>
+          <li><a href="#" class="footer-link">Books</a></li>
+          <li><a href="#" class="footer-link">About</a></li>
+          <li><a href="#" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4">
+        <h5>Contact</h5>
+        <p>Email: support@dyllaylabooks.com</p>
+        <p>Phone: +1 234 567 890</p>
+        <p>Address: 123 Book St, Reading City</p>
+      </div>
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="text-center pt-3">
+      &copy; 2026 Dyllayla Book Store | All Rights Reserved
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+
